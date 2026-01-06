@@ -1,0 +1,198 @@
+🎬 Real-Time Movie Review Sentiment Analysis
+📌 Project Overview
+
+This project implements a real-time sentiment analysis system for movie reviews using Machine Learning techniques.
+The system classifies user-provided movie reviews as Positive or Negative based on textual content and displays predictions instantly through a web-based interface.
+
+The project demonstrates the complete data engineering and ML pipeline, including data exploration, preprocessing, feature extraction, model training, evaluation, deployment, and AI behavior analysis.
+
+
+
+
+📂 Project Structure
+Sentiment_Analysis/
+│
+├── dataset/
+│   └── imdb_dataset.csv
+│
+├── src/
+│   ├── eda.py
+│   ├── preprocess.py
+│   ├── train_model.py
+│   └── app.py
+│
+├── venv/
+├── requirements.txt
+└── README.md
+
+
+
+
+📊 Dataset Description
+
+Dataset Name: IMDb Movie Reviews Dataset
+Source: Kaggle
+Total Records: 50,000
+Classes: Positive, Negative
+Data Type: Text
+Domain: Entertainment / Social Media Analytics
+The dataset is balanced, with 25,000 positive and 25,000 negative reviews.
+
+
+
+
+🔍 Module 1: Exploratory Data Analysis (EDA)
+
+Performed basic EDA to understand dataset characteristics:
+
+Dataset shape and column inspection
+
+Sentiment distribution analysis
+
+Review length analysis using histogram visualization
+
+Key Observation:
+The dataset is balanced and contains reviews of varying lengths, making it suitable for sentiment classification.
+
+
+
+
+🧹 Module 2: Text Preprocessing
+
+The following preprocessing techniques were applied:
+
+Lowercasing text
+
+Tokenization
+
+Stopword removal
+
+Removal of non-alphabetic tokens
+
+This step reduced noise and improved the quality of textual features.
+
+
+
+
+🧠 Module 3: Feature Extraction & Model Building
+
+Feature Extraction: TF-IDF (Term Frequency–Inverse Document Frequency)
+
+Model Used: Logistic Regression
+
+Train-Test Split: 80% training, 20% testing
+
+📈 Model Performance
+
+Accuracy: 88.89%
+
+F1-Score: 0.89
+
+Balanced precision and recall for both classes
+
+This demonstrates effective learning from textual features.
+
+
+
+
+📊 Module 4: Model Evaluation
+
+Compared training vs testing accuracy
+
+Training Accuracy: ~91%
+
+Testing Accuracy: ~89%
+
+Conclusion:
+The small accuracy gap indicates good generalization with no overfitting.
+
+
+
+
+🌐 Module 5: Real-Time Deployment
+
+The trained model was deployed using Streamlit as a web application.
+
+Features:
+
+User inputs a movie review
+
+Model predicts sentiment in real time
+
+Low latency and stable predictions
+
+To run the app:
+
+streamlit run src/app.py
+
+
+
+
+🧪 Module 6: AI Exploration Experiment
+
+Several experiments were conducted to analyze model behavior:
+
+Examples:
+
+Negation:
+“The movie was not bad at all” → Predicted as Negative
+
+Short / Ambiguous Input:
+“Okay movie” → Predicted as Negative
+
+Insight:
+
+TF-IDF-based models rely on word frequency and do not fully capture context, negation, or neutrality.
+These experiments highlight the limitations of traditional ML models and motivate the use of advanced NLP models.
+
+
+
+
+🛠️ Technologies Used
+
+Python 3.11
+
+Pandas, NumPy
+
+NLTK
+
+Scikit-learn
+
+Matplotlib
+
+Streamlit
+
+
+
+
+🚀 How to Run the Project
+
+Create and activate virtual environment
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+
+Run EDA:
+
+python src/eda.py
+
+
+Train model:
+
+python src/train_model.py
+
+
+Launch real-time app:
+
+streamlit run src/app.py
+
+
+
+
+
+📌 Conclusion
+
+This project successfully demonstrates an end-to-end real-time sentiment analysis pipeline using Machine Learning.
+While the model performs well on explicit sentiment expressions, exploratory experiments reveal limitations in handling negation and neutral sentiment, highlighting opportunities for future improvements using deep learning models.
